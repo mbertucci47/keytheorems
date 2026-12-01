@@ -6,7 +6,14 @@ on:
     branches:
       - develop
   workflow_dispatch:
-
+    inputs:
+      dev:
+        description: 'Use development formats option'
+        required: true
+        type: choice
+        options:
+        - "--dev"
+        - "-S"
 jobs:
 # don't run typos for now
 ##  spelling:
@@ -35,7 +42,7 @@ jobs:
           package_file: .github/tl_packages
           nightly: '*-nightly'
       - name: Run l3build
-        run: l3build check -S --show-log-on-error
+        run: l3build check ${{ github.event.inputs.dev }} -S --show-log-on-error
       # Now we create the artifacts for the logs of failed tests
       - name: Archive failed test output
         if: ${{ always() }}
