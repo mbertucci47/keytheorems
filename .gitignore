@@ -20,5 +20,5 @@ doc/_minted-keytheorems-doc/
 tests/testfiles/*.pdf
 tests/*.pdf
 latexmkrc
-build
+.build
 *-ctan.zip

@@ -9,6 +9,9 @@ checkengines = {"pdftex"}
 checkruns = 4
 checkconfigs = {"build", "config-tagging"}
 recordstatus = true
+-- use build dir prefixed by . to prevent kpathsea from looking inside
+maindir = "."
+builddir = maindir .. "/.build"
 
 specialformats = specialformats or {}
 specialformats["latex-dev"] = specialformats["latex-dev"] or
