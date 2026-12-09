@@ -14,11 +14,11 @@
 *.synctex.gz
 *.tcbtemp
 *.thlist
+*.thunq
 *.toc
 *.unq
 doc/_minted-keytheorems-doc/
-tests/testfiles/*.pdf
-tests/*.pdf
+tests/**/*.pdf
 latexmkrc
 .build
 *-ctan.zip
