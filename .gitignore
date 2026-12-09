@@ -18,6 +18,7 @@
 *.unq
 doc/_minted-keytheorems-doc/
 tests/testfiles/*.pdf
+tests/*.pdf
 latexmkrc
 build
 *-ctan.zip
