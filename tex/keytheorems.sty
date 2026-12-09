@@ -91,16 +91,9 @@
 %%% Error Messages %%%
 %%%%%%%%%%%%%%%%%%%%%%
 
-\msg_new:nnn { keytheorems } { thmtools-before }
+\msg_new:nnn { keytheorems } { thmtools-loaded }
   {
     keytheorems~is~not~compatible~with~thmtools.~
-    Try~replacing~\protect\usepackage{thmtools}~with~
-    \protect\usepackage[thmtools-compat]{keytheorems}.
-  }
-\msg_new:nnn { keytheorems } { thmtools-after }
-  {
-    keytheorems~is~not~compatible~with~thmtools.~
-    This~will~not~work~as~you~think!~
     Try~replacing~\protect\usepackage{thmtools}~with~
     \protect\usepackage[thmtools-compat]{keytheorems}.
   }
@@ -197,18 +190,15 @@
     Theorem~environment~'#1'~not~defined~with~the~'tcolorbox'~key~
     \msg_line_context:.~Ignoring~'tcb-append'.
   }
+\msg_new:nnn { keytheorems } { unq-mark-does-not-exist }
+  {
+    Unique~mark~#1~does~not~exist~\msg_line_context:.
+  }
 
 % Error if thmtools loaded since compilation hangs.
-% If thmtools loaded after, produce warning.
-\IfPackageLoadedTF { thmtools }
+\hook_gput_code:nnn { package/thmtools/before } { . }
   {
-    \msg_fatal:nn { keytheorems } { thmtools-before }
-  }
-  {
-    \hook_gput_code:nnn { package/thmtools/before } { . }
-      {
-        \msg_warning:nn { keytheorems } { thmtools-after }
-      }
+    \msg_fatal:nn { keytheorems } { thmtools-loaded }
   }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -228,6 +218,7 @@
 \bool_new:N \g__keythms_predefined_bool
 \bool_new:N \l__keythms_thm_numbered_bool
 \bool_new:N \l__keythms_thm_unlessunique_bool
+\bool_new:N \g__keythms_thm_writeunq_bool
 \bool_new:N \l__keythms_thmuse_ignore_bool
 \bool_new:N \l__keythms_thmuse_listhack_bool
 \bool_new:N \l__keythms_thmuse_restating_bool
@@ -236,6 +227,7 @@
 \dim_new:N \l__keythms_thm_currparindent_dim
 \dim_new:N \l__keythms_thm_currparskip_dim
 \int_new:N \l__keythms_thm_tcbstate_int
+\iow_new:N \g__keythms_unq_iow
 \prop_new:N \g__keythms_thmnames_prop
 \prop_new:N \g__keythms_thmstyle_defaultkeys_prop
 \prop_new:N \g__keythms_thmuse_othercounters_prop
@@ -928,14 +920,12 @@
     % Call correct \newtheorem variant
     \bool_if:NTF \l__keythms_thm_unlessunique_bool
       {
-        % [unq] is required since aux is read at begindocument
-        % (technically right before) which is after theorem is defined
-        \RequirePackage[unq]{unique}
+        \bool_gset_true:N \g__keythms_thm_writeunq_bool
         \tl_if_empty:NTF \l__keythms_thm_parent_tl
           {
             \tl_gput_right:cn { g__keythms_thm_preheadfromkeys_#1_tl }
-              { \setuniqmark { #1 } }
-            \ifuniq{ #1 }
+              { \__keythms_unq_setuniqmark:n { #1 } }
+            \__keythms_unq_if_unique:nTF { #1 }
               { \bool_set_false:N \l__keythms_thm_numbered_bool }
               { \bool_set_true:N \l__keythms_thm_numbered_bool }
             \bool_if:NTF \l__keythms_thm_numbered_bool
@@ -1212,6 +1202,66 @@
       }
   }
 
+% functionality of unique.sty, rolled ourselves
+\cs_new_protected:Npn \KeythmsUnqSetMany #1
+  {
+    \bool_const:cn { c__keythms_unq_begin_many_#1_bool } { \c_true_bool }
+  }
+\cs_new_protected:Npn \__keythms_unq_setuniqmark:n #1
+  {
+    \bool_if_exist:cTF { g__keythms_unq_indoc_many_#1_bool }
+      {
+        \bool_if:cF { g__keythms_unq_indoc_many_#1_bool }
+          {
+            \iow_now:Ne \g__keythms_unq_iow
+              {
+                \token_to_str:N \KeythmsUnqSetMany { #1 }
+              }
+          }
+        \bool_gset_true:c { g__keythms_unq_indoc_many_#1_bool }
+      }
+      {
+        \bool_new:c { g__keythms_unq_indoc_many_#1_bool }
+        \bool_gset_false:c { g__keythms_unq_indoc_many_#1_bool }
+      }
+  }
+\prg_new_conditional:Npnn \__keythms_unq_if_unique:n #1 { TF }
+  {
+    \bool_if_exist:cTF { c__keythms_unq_begin_many_#1_bool }
+      {
+        \bool_if:cTF { c__keythms_unq_begin_many_#1_bool }
+          { \prg_return_false: }
+          { \prg_return_true: } % this bool should never be false
+      }
+      {
+        \prg_return_true:
+      }
+  }
+% need uniqueness data before theorems are defined
+\file_if_exist_input:n { \c_sys_jobname_str.thunq }
+% but need to wait until begindocument to decide if we open a thunq stream
+\tl_const:Nn \c__keythms_thm_writeunq_tl
+  {
+    \bool_if:NTF \g__keythms_thm_writeunq_bool
+      {
+        \RerunFileCheck { \c_sys_jobname_str.thunq }
+          { \iow_close:N \g__keythms_unq_iow } % rerun warning if thunq file changes
+          { Rerun~LaTeX~to~get~unless-unique~theorems~right }
+        \iow_open:Nn \g__keythms_unq_iow { \c_sys_jobname_str.thunq }
+      }
+      {
+        \file_if_exist:nT { \c_sys_jobname_str.thunq }
+          {
+            \iow_open:Nn \g__keythms_tmpa_iow { \c_sys_jobname_str.thunq }
+            \iow_close:N \g__keythms_tmpa_iow
+          }
+      }
+  }
+\hook_gput_code:nnn { begindocument } { keytheorems }
+  {
+    \tl_use:N \c__keythms_thm_writeunq_tl
+  }
+
 \cs_new_protected:Npn \__keythms_nocheck_removefromreset:nn #1#2
   { % need to fake @ckpt counter
     \group_begin:
@@ -1285,8 +1335,8 @@
     \DeclareEnvironmentCopy { keythms_orig_withparent_#1 } { #1 }
     \renewenvironment { #1 } % opt arg is implicit
       {
-        \setuniqmark{ #1. \use:c { the #3 } }
-        \ifuniq{ #1. \use:c { the #3 } }
+        \__keythms_unq_setuniqmark:n { #1. \use:c { the #3 } }
+        \__keythms_unq_if_unique:nTF { #1. \use:c { the #3 } }
           {
             \keythms_if_restating:F
               { \refstepcounter{ keythms_unnumbered_dummyctr } }
@@ -1300,7 +1350,7 @@
           }
       }
       {
-        \ifuniq{ #1. \use:c { the #3 } }
+        \__keythms_unq_if_unique:nTF { #1. \use:c { the #3 } }
           { \end{keythms_orig_nonumber_#1} }
           { \end{keythms_orig_withparent_#1} }
       }
@@ -1665,7 +1715,7 @@
           }
         \cs_set_eq:cN { c@ #1 } \c@keythms_continues_dummyctr
         \cs_set_eq:cN { theH #1 } \theHkeythms_continues_dummyctr
-        %\cs_set_eq:NN \setuniqmark \use_none:n % not the right fix
+        %\cs_set_eq:NN \__keythms_unq_setuniqmark:n \use_none:n % not the right fix
       }
     \tl_if_empty:NF \l__keythms_thmuse_manualnum_tl
       {
@@ -1895,7 +1945,8 @@
     \cs_set_eq:NN \label \@gobble@om % opt arg in case cleveref loaded
     \cs_set_eq:NN \ltx@label \use_none:n % thmtools does this; why?
     \cs_set_eq:NN \property_record:nn \use_none:nn
-    \cs_set_eq:NN \setuniqmark \use_none:n % work with numbered=unless-unique
+    \cs_set_eq:NN \setuniqmark \use_none:n % in case unique.sty being used for something
+    \cs_set_eq:NN \__keythms_unq_setuniqmark:n \use_none:n % work with numbered=unless-unique
     \cs_set_eq:NN \index \@gobble@som % see ltsect.dtx
     \cs_set_eq:NN \glossary \@gobble@om % see ltsect.dtx
     % QUESTION: also disable \hyper@@anchor? \MakeLinkTarget?

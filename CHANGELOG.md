@@ -4,6 +4,9 @@
 - make required LaTeX version 2026-06-01
 - small code improvements (thanks expltools!)
 - add warning if thlist file changes with rerunfilecheck
+- remove dependency on thmtools' unique.sty
+  ([\#75](https://github.com/mbertucci47/keytheorems/issues/75))
+- always produce fatal error if thmtools is loaded
 
 ## [v0.4.2]
 - fix `\renewkeytheorem` and `\declarekeytheorem` with `\DocumentMetadata`
