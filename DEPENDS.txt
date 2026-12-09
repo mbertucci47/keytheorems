@@ -1,4 +1,4 @@
-hard amsthm
+hard amscls
 hard refcount
 hard rerunfilecheck
 hard translations
