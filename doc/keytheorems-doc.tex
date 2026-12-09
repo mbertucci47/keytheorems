@@ -118,6 +118,8 @@
 \usepackage[auto-qed]{keytheorems}
 \usepackage{zref-clever}
 \zcsetup{nameinlink=false}
+\usepackage{verbdef}
+\usepackage{scontents}
 
 \makeatletter
 \newcommand\keythmsversion{\@keythms@version}
@@ -302,6 +304,9 @@
 % xpatch needs proper catcodes
 \newcommand{\TCBkeydescnewline}{\ExplSyntaxOn\TCBkeydescnewline@aux\ExplSyntaxOff}
 \makeatother
+
+\verbdef\myverbcmd|%$#@^&|
+\Scontents*[store-cmd=verbcontent]|%$#@^&|
 
 \makeindex
 
@@ -596,7 +601,30 @@ More brilliant mathematics.
 \end{keythmscode}
 
 A theorem given this key \emph{cannot} contain verbatim material or other unexpected catcodes such as a \pkg{tikz-cd} diagram.
-The latter issue can be averted with the \texttt{ampersand-replacement} key.
+Both issues have workarounds.
+
+For verbatim content, the \pkg{verbdef} and \pkg{scontents} packages provide ways to store the content and retrieve it later (in fact the latter package inspired the syntax of \pkg{keytheorems}). See the example below and the packages' documentation for more details.
+
+\begin{codepreamble}
+\usepackage{verbdef}
+\usepackage{scontents}
+
+\verbdef\myverbcmd|%$#@^&|
+\Scontents*[store-cmd=verbcontent]|%$#@^&|
+\end{codepreamble}
+
+\begin{keythmscode}[withpreamble]
+\begin{theorem}[store=verbthm]
+With \textsf{verbdef}: \myverbcmd
+
+With \textsf{scontents} (by default set in \texttt{verbatim} environment):
+\typestored{verbcontent}
+\end{theorem}
+
+\getkeytheorem{verbthm}
+\end{keythmscode}
+
+For \pkg{tikz-cd} diagrams, the issue can be averted with the \texttt{ampersand-replacement} key.
 
 \begin{codepreamble}
 \usepackage{tikz}
@@ -1671,7 +1699,7 @@ The default \LaTeX{} behavior would place the QED end marks on a blank line belo
 \begin{example}
   A few comments, with the following equation:
   \[
-    3^2 + 4^2 = 5^2. % auto-qed places QED end mark on this line
+    3^2 + 4^2 = 5^2. % auto-qed places the QED end mark on this line
   \]
 \end{example} % without auto-qed, the QED end mark is on a new blank line
 
@@ -1680,7 +1708,7 @@ The default \LaTeX{} behavior would place the QED end marks on a blank line belo
   \begin{itemize}
   \item an
   \item itemized
-  \item list. % auto-qed places QED end mark on this line
+  \item list. % auto-qed places the QED end mark on this line
   \end{itemize}
 \end{solution} % without auto-qed, the QED end mark is on a new blank line
 \end{keythmscode}
