@@ -24,8 +24,6 @@ pdftexcmds
 refcount
 rerunfilecheck
 translations
-thmtools
-# ^ thmtools for unique; working on removing this dependency
 uniquecounter
 #
 # Dependencies for tests

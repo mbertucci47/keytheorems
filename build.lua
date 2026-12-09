@@ -3,7 +3,7 @@
 --]=========================]--
 
 module = "keytheorems"
-version = "2026-10-02 v0.4.3dev"
+version = "2026-12-08 v0.4.3"
 
 checkengines = {"pdftex"}
 checkruns = 4
@@ -28,7 +28,7 @@ auxfiles = {"*.aux","*.lof","*.lot","*.toc","*.thlist","*.unq"}
 packtdszip = false
 docfiles = {"doc"}
 sourcefiles = {"tex"}
-textfiles = {"CHANGELOG.md","README.md"}
+textfiles = {"CHANGELOG.md","README.md","DEPENDS.txt"}
 excludefiles = {"*.aux","*.hd","*.idx","*.ilg","*.ind","*.listing","*.log",
                 "*.synctex.gz","*.tcbtemp","*.thlist","*.toc","*.minted"}
 

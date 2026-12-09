@@ -1,0 +1,6 @@
+hard amsthm
+hard refcount
+hard rerunfilecheck
+hard translations
+soft amsmath
+soft tcolorbox
