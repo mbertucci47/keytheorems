@@ -290,6 +290,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/bx/n/10 1
@@ -348,6 +349,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.79 minus 1.19333
 ....\TU/lmr/m/it/10  
 ....\glue -3.58
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/m/n/10 1
@@ -415,6 +417,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/bx/n/10 1
@@ -499,6 +502,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/bx/n/10 2
@@ -508,6 +512,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10  
@@ -595,6 +600,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.79 minus 1.19333
 ....\TU/lmr/m/it/10  
 ....\glue -3.58
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/m/n/10 2
@@ -604,6 +610,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.25 plus 1.79 minus 1.19333
 ....\TU/lmr/m/it/10  
 ....\glue -3.58
+....\latelua0{}
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10  
@@ -698,6 +705,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmr/bx/n/10 2
@@ -707,6 +715,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.915 minus 1.27667
 ....\TU/lmr/bx/n/10  
 ....\glue -3.83
+....\latelua0{}
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10  
