@@ -128,6 +128,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.665 minus 1.11
 ....\TU/lmss/m/n/10  
 ....\glue -3.33
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmss/m/n/10 1
@@ -197,6 +198,7 @@ Completed box being shipped out [1]
 ....\glue(\spaceskip) 0.0 plus 1.665 minus 1.11
 ....\TU/lmss/m/n/10  
 ....\glue -3.33
+....\latelua0{}
 ....\pdfliteral page <lua data reference ...>
 ....\pdfliteral page <lua data reference ...>
 ....\TU/lmss/m/n/10 1
